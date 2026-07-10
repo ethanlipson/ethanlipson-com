@@ -1,5 +1,4 @@
 import type { NextPage } from 'next';
-import Head from 'next/head';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { Expression, Parser } from 'expr-eval';
@@ -178,7 +177,7 @@ const Demo: React.FC = () => {
       ctx.arc(...toScreenSpace(point.x, point.y, zoomFactor), 5, 0, 2 * Math.PI);
       ctx.fill();
     });
-  }, [points, inputExpression, typeof window ?? window?.innerHeight]);
+  }, [points, inputExpression, typeof window]);
 
   return (
     <div className={styles['gradient-field']}>

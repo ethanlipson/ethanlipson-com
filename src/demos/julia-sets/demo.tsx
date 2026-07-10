@@ -6,7 +6,7 @@ import { isMobile } from 'react-device-detect';
 
 const Demo: NextPage = () => {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const visualizer = useRef<Visualizer>();
+  const visualizer = useRef<Visualizer | undefined>(undefined);
   const [bottomLeft, setBottomLeft] = useState<[number, number]>([-2, -2]);
   const [topRight, setTopRight] = useState<[number, number]>([2, 2]);
   const [maxIterations, setMaxIterations] = useState(1000);

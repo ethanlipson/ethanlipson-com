@@ -2,7 +2,7 @@ import type { NextPage } from 'next';
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { Vector3 } from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import Space from './space';
 import styles from './demo.module.css';
 

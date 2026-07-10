@@ -1,4 +1,7 @@
+"use client";
+
 import { Ubuntu } from "next/font/google";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import "tailwindcss/tailwind.css";
 import "../../app/hamburgers.css";
@@ -19,29 +22,29 @@ export default function Navbar({
   const [menuOpen, setMenuOpen] = useState(false);
 
   const home = (
-    <a href="/" className="text-white text-3xl">
+    <Link href="/" className="text-white text-3xl">
       Ethan Lipson
-    </a>
+    </Link>
   );
   const writing = (
-    <a
+    <Link
       href="/writing"
       className={`${
         highlightWriting ? "text-white" : "text-[#b4b4b4]"
       } transition hover:text-white text-xl`}
     >
       Writing
-    </a>
+    </Link>
   );
   const about = (
-    <a
+    <Link
       href="/about"
       className={`${
         highlightAbout ? "text-white" : "text-[#b4b4b4]"
       }  transition hover:text-white text-xl`}
     >
       About
-    </a>
+    </Link>
   );
 
   return (
