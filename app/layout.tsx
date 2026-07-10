@@ -3,14 +3,11 @@ import type { Metadata } from 'next';
 import { Raleway } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 
-const ralewayHeavy = Raleway({
-  subsets: ['latin'],
-  weight: '800',
-  variable: '--font-raleway-heavy',
-});
+// 600 is included for <b>/<strong>, which globals.css pins to semibold —
+// the closest real face to the synthetic bold the pre-Next-16 site rendered.
 const raleway = Raleway({
   subsets: ['latin'],
-  weight: '500',
+  weight: ['500', '600', '800'],
   variable: '--font-raleway',
 });
 
@@ -26,9 +23,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body
-        className={`${raleway.variable} font-small ${ralewayHeavy.variable} font-big`}
-      >
+      <body className={`${raleway.variable} font-small`}>
         {children}
         <Analytics />
       </body>

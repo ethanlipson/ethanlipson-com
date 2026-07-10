@@ -28,6 +28,12 @@
       ]
     }
   },
+  "mdx": {
+    "plugins": [
+      "remark-math",
+      "remark-gfm"
+    ]
+  },
   "include": [
     "next-env.d.ts",
     "**/*.ts",

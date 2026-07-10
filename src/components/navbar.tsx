@@ -3,7 +3,6 @@
 import { Ubuntu } from "next/font/google";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import "tailwindcss/tailwind.css";
 import "../../app/hamburgers.css";
 
 const ubuntu = Ubuntu({ subsets: ["latin"], weight: "400" });

@@ -1,0 +1,95 @@
+---
+title: "The Many Faces of e^x"
+titleHtml: "The Many Faces of e<sup>x</sup>"
+date: "2024-10-18"
+---
+
+In precalculus, Euler's constant $e$ is typically introduced in the context of compound interest, usually defined as
+
+$$
+e = \lim_{n \to \infty} \left(1 + \frac1n\right)^n
+$$
+
+which makes sense, but maybe feels a little unmotivated. Then in Calculus I, it gets defined as
+
+$$
+e^x = \sum_{n=0}^\infty \frac{x^n}{n!}
+$$
+
+which is already confusing; what happened to $e^x = e \times e \times \cdots \times e$, $x$ times? But then you reach your first differential equations course, where $e^x$ is defined as the unique solution to
+
+$$
+y' = y \\ y(0) = 1
+$$
+
+And of course, there's always Euler's formula
+
+$$
+e^{i\theta} = \cos\theta + i\sin\theta
+$$
+
+leading to the crown jewel of math adorned on the T-shirts of math nerds everywhere, $e^{i\pi} = -1$. What unifies these seemingly disparate representations?
+
+#### Exponentials as Flow
+
+We'll reach the true definition of the exponential in due time, but the most helpful stepping stone is its defining differential equation. As you may remember from your first ODEs course, the following system
+
+$$
+y' = Ky
+$$
+
+has the solution $y(t) = \exp(Kt)y(0)$ (remember, $y$ can be a vector, in which case $K$ is a matrix and $\exp(Kt)$ is computed using the power series). It's easy to verify this algebraically, but let's take a moment to really understand what this system is telling us.
+
+- $y$ is a point in space, and this ODE tells us how $y$ changes
+- $y'$ tells us the direction $y$ moves
+- $Ky$ points us in the direction $K$, relative to our current position $y$
+- $y' = Ky$ means "always move in the direction $K$, relative to your current position"
+
+The "relative to your current position" part is crucial; let's review a classic example to understand what's happening here. Remember Euler's formula, $e^{it} = \cos(t) + i\sin(t)$? It tells us that $e^{it}$ walks us around a circle for $t$ seconds. Unsurprisingly, it's the solution to the differential equation
+
+$$
+y' = iy \\ y(0) = 1
+$$
+
+Again, easy to check algebraically, but what's $i$ doing there? Well, remember that $i$ represents a 90° rotation in the complex plane, which means our velocity is always rotated 90° relative to our current position, i.e. it's tangential.
+
+<CenteredImage src="/media/writing/exp-equivalence/euler.png" alt="euler" className="w-1/3 min-w-[16rem] mb-6" />
+
+If you remember your physics classes, this diagram should look familiar. If your velocity is always rotated 90° from your position, then you move in a circle. So if your velocity, $y'$, is always a 90° rotation of your position, $iy$, then of course you move in a circle!
+
+#### The Lie Connection
+
+More generally, what $y' = Ky$ means is that at any point $y$ in space, the flow direction at that point is $Ky$. So if $y(t) = \exp(Kt)y(0)$ is our solution, that means it must move us along the flow for $t$ seconds. If we set $t = 1$ and $y(0) = 1$, we can flip the definition around to give us $\exp(K) = y(1)$. A more complete definition is
+
+> Consider a path $y(t)$ starting at the identity, so $y(0) = 1$. If the velocity at every point is $Ky$, then we define $\exp(K) = y(1)$. More generally, $\exp(Kt) = y(t)$.[^1]
+
+It may feel too abstract, but the abstraction lets us think about $\exp$ in a much more general way. Returning to the $e^{it}$ example, Euler's theorem almost becomes trivial: at every point $y$, the flow direction is $iy$, so $\exp(it)$ walks us along the flow field for $t$ seconds. The flow field is pointing in a circle, so we walk in a circle!
+
+We can use this definition to help demystify our previous definitions:
+
+- We can think of compound interest as being a flow field on the number line. The amount of money you gain is proportional to the amount of money you have now, so if $y$ is the money in your account, then $y' = Ky$. $\exp(1)$ is the amount of money you make after investing \$1 and compounding for a year, since we followed the flow field for one year. No wonder $e$ shows up!
+- The power series $\sum_{n=0}^\infty \frac{x^n}{n!}$ is its own derivative (easy to check, just use the power rule), which means the flow field at $y$ is just $y$ itself. This matches the form prescribed in our definition, so we have that $\exp(x) = \sum_{n=0}^\infty \frac{x^n}{n!}$.[^2]
+
+But this new definition lets us do a whole lot more:
+
+- Consider a velocity field $u(x, t)$. Then $\exp$, by definition, tells us where every point in space lands after moving along the velocity field for one second.
+- A skew symmetric matrix, like $\footnotesize\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, always represents a 90° rotation. As we learned from our $e^{it}$ example, following the flow field of a 90° rotation moves you in a circle, so $\exp$ of a skew-symmetric matrix generates rotations.
+- $\frac{\mathrm d}{\mathrm dt}$ doesn't seem like something you can exponentiate, but it's more than possible. Remember, $\frac{\mathrm d}{\mathrm dt}f$ gives us the velocity of $f$. So if $\exp$ moves us along the flow field for one second, that means $\exp(\frac{\mathrm d}{\mathrm dt})$ moves us along the velocity of $f$ for one second. That just brings us to $f$ one second in the future! In other words, $\exp(\frac{\mathrm d}{\mathrm dt})f(t) = f(t + 1)$. Thus, we derive the [shift operator](https://en.wikipedia.org/wiki/Shift_operator).
+
+So why's this section called The Lie Connection? Well, the definition of the exponential from earlier is typically formulated according to [Lie Theory](https://en.wikipedia.org/wiki/Lie_theory) (pronounced "Lee"), which explores integration of differential equations on smooth surfaces (manifolds). Lie theory is helpful for working with commonly used rotation groups such as $SO(2)$, $SO(3)$, and $SU(2)$, which are heavily used in optimization and robotics.
+
+If all this abstract exponentiation seems useless, I'll soon be uploading an article on how you can use it to numerically solve partial differential equations!
+
+Update 10/19/24: [Here](/media/writing/exp-equivalence/appendix.pdf) is an appendix demonstrating some algebraic facts about exponentials.
+
+Update 10/24/24: I've posted the article on applications of abstract exponentiation, available [here](/writing/exp-applications).
+
+[^1]: We don't actually need to define $\exp(Kt)$ as $y(t)$, since it follows from the previous statements. Try proving it yourself! Hint: use the chain rule.
+
+[^2]: There's a slightly caveat with the power series that often goes unaddressed. We want $\exp(0)$ to be $1$, but evaluating the power series at $0$, we get $\exp(0) = 0^0$, which is undefined. The reason we leave $0^0$ undefined is because the function $x^y$ is discontinuous at $(0, 0)$:
+
+    $$
+    \lim_{x \to 0} x^0 = 1 \\ \lim_{y \to 0} 0^y = 0
+    $$
+
+    We can eliminate the ambiguity if we only care about continuity from one direction. Since the exponents are integers (so continuity doesn't matter), we can guarantee continuity in $x$ by defining $0^0 = 1$ for power series in general.

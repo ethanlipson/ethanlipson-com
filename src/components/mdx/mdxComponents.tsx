@@ -4,7 +4,15 @@ import InfoBox from '@/src/components/infoBox';
 
 // Rendered at build time (RSC), so sharp can read dimensions from disk and
 // authors only pass src/alt.
-async function CenteredImage({ src, alt }: { src: string; alt: string }) {
+async function CenteredImage({
+  src,
+  alt,
+  className = 'w-2/3 min-w-[20rem]',
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
   const sharp = (await import('sharp')).default;
   const { width, height } = await sharp(
     path.join(process.cwd(), 'public', src)
@@ -16,7 +24,7 @@ async function CenteredImage({ src, alt }: { src: string; alt: string }) {
         alt={alt}
         width={width}
         height={height}
-        className="w-2/3 min-w-[20rem] h-auto"
+        className={`${className} h-auto`}
       />
     </div>
   );
@@ -48,4 +56,38 @@ function Video({
   );
 }
 
-export const mdxComponents = { InfoBox, CenteredImage, Video };
+// Markdown lists arrive as bare <ul>/<ol>; these defaults replicate the list
+// styling the hand-written articles used. The footnote section's stronger
+// [&_.footnotes_ol] selectors in the article page override them where needed.
+function Ul(props: React.ComponentProps<'ul'>) {
+  return <ul className="list-disc flex flex-col gap-2 ml-8" {...props} />;
+}
+
+function Ol(props: React.ComponentProps<'ol'>) {
+  return <ol className="list-decimal flex flex-col gap-2 ml-8" {...props} />;
+}
+
+// Matches the bordered definition callouts the hand-written articles built
+// with <p className="mx-12 py-2 pl-4 border-l-2">.
+function Blockquote(props: React.ComponentProps<'blockquote'>) {
+  return <blockquote className="mx-12 py-2 pl-4 border-l-2" {...props} />;
+}
+
+function Red({ children }: { children: React.ReactNode }) {
+  return <span className="text-red-500">{children}</span>;
+}
+
+function Blue({ children }: { children: React.ReactNode }) {
+  return <span className="text-blue-500">{children}</span>;
+}
+
+export const mdxComponents = {
+  InfoBox,
+  CenteredImage,
+  Video,
+  Red,
+  Blue,
+  ul: Ul,
+  ol: Ol,
+  blockquote: Blockquote,
+};

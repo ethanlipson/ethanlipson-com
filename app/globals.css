@@ -11,6 +11,14 @@ a {
   color: gray;
 }
 
+/* Bold text previously rendered as browser-synthesized bold over the
+   500-weight face; the real 600 face is the closest match. Without this,
+   b/strong (weight 700) would snap up to the 800 face used by headings. */
+b,
+strong {
+  font-weight: 600;
+}
+
 html {
   scroll-behavior: smooth;
 }

@@ -27,7 +27,6 @@
     "react": "19.2.7",
     "react-device-detect": "^2.2.3",
     "react-dom": "19.2.7",
-    "react-latex-next": "^3.0.0",
     "rehype-katex": "^7.0.1",
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
@@ -39,12 +38,6 @@
     "autoprefixer": "^10.4.15",
     "postcss": "^8.4.28",
     "tailwindcss": "^3.3.3"
-  },
-  "overrides": {
-    "react-latex-next": {
-      "react": "$react",
-      "react-dom": "$react-dom"
-    }
   },
   "engines": {
     "node": ">=20.9.0"
