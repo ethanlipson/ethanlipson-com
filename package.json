@@ -23,7 +23,7 @@
     "katex": "^0.16.47",
     "mathjs": "^11.9.1",
     "next": "16.2.10",
-    "next-mdx-remote": "^5.0.0",
+    "next-mdx-remote": "^6.0.0",
     "react": "19.2.7",
     "react-device-detect": "^2.2.3",
     "react-dom": "19.2.7",
