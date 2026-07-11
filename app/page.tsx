@@ -27,7 +27,7 @@ export default function Home() {
       </p>
       <p>
         In 2023, I beat the International Math Olympiad's most decorated gold
-        medalist in a game of poker
+        medalist in a game of poker.
       </p>
       <p>
         You can view my resume <Link href="/resume.pdf">here</Link>.
