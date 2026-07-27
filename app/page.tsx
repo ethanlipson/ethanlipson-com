@@ -22,13 +22,12 @@ export default function Home() {
     <PageTemplate>
       <h1>Home</h1>
       <p>
-        Hi, I&apos;m Ethan. I currently work at SceniX in New York, where I
-        design physical simulations with the goal of accelerating the
-        prototyping process for robots.
+        Hi, I&apos;m Ethan. I currently work on simulation at World Labs in New
+        York (I&apos;ll be moving to the Bay Area in September).
       </p>
       <p>
-        I have beaten the most highly decorated International Math Olympiad gold
-        medalist at poker.
+        In 2023, I beat the International Math Olympiad's most decorated gold
+        medalist in a game of poker
       </p>
       <p>
         You can view my resume <Link href="/resume.pdf">here</Link>.
