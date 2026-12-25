@@ -22,8 +22,8 @@ export default function Home() {
     <PageTemplate>
       <h1>Home</h1>
       <p>
-        Hi, I&apos;m Ethan. I currently work on simulation at World Labs in New
-        York (I&apos;ll be moving to the Bay Area in September).
+        Hi, I&apos;m Ethan. I currently work on physics simulation at AMD in San
+        Francisco.
       </p>
       <p>
         In 2023, I beat the International Math Olympiad's most decorated gold
@@ -39,6 +39,7 @@ export default function Home() {
         It&apos;s what allows me to turn a passion for math into real, tangible
         software.
       </p>
+      <p>These demos were all made before the advent of coding agents :)</p>
       <div className="flex flex-col gap-2">
         <h5>Interactive Demos - Click to Try</h5>
         <h6>Optimized for Desktop and iOS</h6>
