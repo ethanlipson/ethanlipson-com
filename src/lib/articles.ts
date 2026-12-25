@@ -9,6 +9,7 @@ export interface ArticleMeta {
   title: string;
   titleHtml?: string; // for titles needing markup, e.g. e<sup>x</sup>
   date: string; // ISO, e.g. "2024-10-30"
+  href?: string; // link elsewhere instead of to the article page, e.g. a PDF in public/
 }
 
 export function getMdxSlugs(): string[] {
@@ -33,6 +34,7 @@ export function getArticleFrontmatter(slug: string): ArticleMeta | null {
     title: data.title as string,
     titleHtml: data.titleHtml as string | undefined,
     date: data.date as string,
+    href: data.href as string | undefined,
   };
 }
 

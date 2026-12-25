@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import PageTemplate from '@/src/components/pageTemplate';
 import {
   getArticleFrontmatter,
@@ -37,6 +37,9 @@ export default async function ArticlePage({
 }) {
   const { slug } = await params;
   if (!getMdxSlugs().includes(slug)) notFound();
+  // Entries that point elsewhere (e.g. a PDF) have no page of their own.
+  const href = getArticleFrontmatter(slug)?.href;
+  if (href) redirect(href);
 
   const { default: Content, frontmatter } = (await import(
     `@/content/writing/${slug}.mdx`

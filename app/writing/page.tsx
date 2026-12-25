@@ -11,13 +11,20 @@ export default function Writing() {
         <p key={article.slug}>
           {formatDate(article.date)}
           <br />
-          <Link href={`/writing/${article.slug}`}>
-            {article.titleHtml ? (
-              <b dangerouslySetInnerHTML={{ __html: article.titleHtml }} />
-            ) : (
+          {article.href ? (
+            // A plain link: files like PDFs aren't routes Next can navigate to.
+            <a href={article.href}>
               <b>{article.title}</b>
-            )}
-          </Link>
+            </a>
+          ) : (
+            <Link href={`/writing/${article.slug}`}>
+              {article.titleHtml ? (
+                <b dangerouslySetInnerHTML={{ __html: article.titleHtml }} />
+              ) : (
+                <b>{article.title}</b>
+              )}
+            </Link>
+          )}
         </p>
       ))}
     </PageTemplate>
